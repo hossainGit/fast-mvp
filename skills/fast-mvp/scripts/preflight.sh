@@ -45,10 +45,27 @@ else row MISSING neon "npx neonctl@latest init  (installs skills + MCP, signs in
 if have playwright-cli; then row OK playwright "playwright-cli found"; ok=$((ok+1))
 else row MISSING playwright "npm install -g @playwright/cli@latest && playwright-cli install --skills"; missing=$((missing+1)); fi
 
-# Chrome/Chromium (taste-skill's checker and screenshots)
+# Chrome/Chromium (taste-skill's checker and screenshots).
+# Look on PATH first, then in the default install folders: on macOS and Windows (Git Bash or WSL)
+# browsers are installed outside PATH, and reporting them missing would send people to reinstall.
 chrome=""
 for b in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge; do if have "$b"; then chrome=$b; break; fi; done
-if [ -z "$chrome" ] && [ -d "/Applications/Google Chrome.app" ]; then chrome="Google Chrome.app"; fi
+if [ -z "$chrome" ]; then
+  for p in \
+    "/Applications/Google Chrome.app" "/Applications/Chromium.app" "/Applications/Microsoft Edge.app" \
+    "/c/Program Files/Google/Chrome/Application/chrome.exe" \
+    "/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" \
+    "/mnt/c/Program Files/Google/Chrome/Application/chrome.exe" \
+    "/mnt/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" \
+    "${PROGRAMFILES:-}/Google/Chrome/Application/chrome.exe" \
+    "${LOCALAPPDATA:-}/Google/Chrome/Application/chrome.exe" \
+    "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" \
+    "/c/Program Files/Microsoft/Edge/Application/msedge.exe" \
+    "/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"; do
+    case "$p" in /Google/*) continue ;; esac   # PROGRAMFILES / LOCALAPPDATA unset
+    if [ -e "$p" ]; then chrome=$p; break; fi
+  done
+fi
 if [ -n "$chrome" ] || [ -n "${CHROME_PATH:-}" ]; then row OK browser "${chrome:-$CHROME_PATH}"; ok=$((ok+1))
 else row MISSING browser "install Chrome, or: npx playwright install chromium (then set CHROME_PATH for taste-skill)"; missing=$((missing+1)); fi
 

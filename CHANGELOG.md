@@ -2,6 +2,12 @@
 
 All notable changes to fast-mvp. The version lives in `.claude-plugin/plugin.json`; bump it with every release.
 
+## [0.2.1] - 2026-12-09
+
+### Fixed
+- `preflight.sh` finds Chrome, Chromium or Edge in their default install folders on macOS and Windows (Git Bash and WSL), instead of reporting the browser missing when it isn't on PATH.
+- `traceability.py` always writes UTF-8, so its em dashes and middle dots no longer show up as `�` when an agent reads the output on Windows.
+
 ## [0.2.0] - 2026-12-09
 
 First public release.

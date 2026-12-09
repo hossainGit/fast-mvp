@@ -69,6 +69,12 @@ class TracedProject(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(out.strip().splitlines()[-1], "PASS")
 
+    def test_piped_output_is_utf8(self):
+        # Agents read the output through a pipe; on Windows that used to be the ANSI code page.
+        proc = subprocess.run([sys.executable, "-I", SCRIPT, self.project], capture_output=True)
+        out = proc.stdout.decode("utf-8")  # strict: raises if the bytes aren't UTF-8
+        self.assertIn("'Could' — MVPs", out)
+
 
 class GapsProject(unittest.TestCase):
     project = os.path.join(FIXTURES, "gaps")

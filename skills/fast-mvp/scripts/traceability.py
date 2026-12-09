@@ -93,6 +93,12 @@ def find_test_text(root):
 
 
 def main():
+    # Agents read this output through a pipe. On Windows a pipe defaults to the ANSI code page,
+    # which turns the em dashes and middle dots below into garbage, so always write UTF-8.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project", help="project root")
     ap.add_argument("--stage", choices=STAGES + ["all"], default="all",

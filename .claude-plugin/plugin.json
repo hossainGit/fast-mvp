@@ -1,6 +1,6 @@
 {
   "name": "fast-mvp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "One-line idea to a deployed MVP: spec, user research, flows, SRS, DESIGN.md, Next.js + Neon build with tests, and a verified Vercel deploy.",
   "author": {
     "name": "Md Mochaddec Hossain"
