@@ -1,0 +1,42 @@
+name: Show what you built
+description: Share an MVP you built with fast-mvp
+labels: [showcase]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Built something with fast-mvp? Share it here. Good runs help other people, and rough ones show what to fix next.
+  - type: input
+    id: url
+    attributes:
+      label: Live URL
+      placeholder: https://your-app.vercel.app
+  - type: textarea
+    id: idea
+    attributes:
+      label: The one-line idea you started from
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - GitHub Copilot
+        - Other
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Guided
+        - Autopilot
+        - Planning only
+  - type: textarea
+    id: notes
+    attributes:
+      label: How it went
+      description: Roughly how long it took, where you stepped in, what you'd change. Screenshots welcome.

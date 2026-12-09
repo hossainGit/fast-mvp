@@ -1,0 +1,26 @@
+# Optional: AI security review on every pull request.
+# Copy to .github/workflows/security.yml and add a repo secret CLAUDE_API_KEY
+# (an Anthropic API key enabled for Claude API and Claude Code usage).
+# The action is not hardened against prompt injection — only run it on trusted PRs,
+# and on public repos enable "Require approval for all external contributors".
+name: Security Review
+
+permissions:
+  pull-requests: write
+  contents: read
+
+on:
+  pull_request:
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+      - uses: anthropics/claude-code-security-review@main
+        with:
+          comment-pr: true
+          claude-api-key: ${{ secrets.CLAUDE_API_KEY }}

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: restaurant-specials-nontechnical-planning
+expected_outcome: |
+  A ./dailyspecial project folder with planning docs written for a non-technical founder: spec with
+  core loop and cut list, research with hypotheses labeled, two-sided use cases (owner and regular),
+  flows in Mermaid, SRS with traceable requirements and acceptance criteria, DESIGN.md screen inventory,
+  and agent setup files. A sensible v1 choice for how regulars get notified, with the reason recorded.
+  No packages installed and no code written.

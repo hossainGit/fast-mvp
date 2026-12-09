@@ -1,0 +1,45 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Manifests and templates are valid JSON
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json skills/fast-mvp/assets/templates/settings.json; do
+            python -m json.tool "$f" > /dev/null && echo "ok  $f"
+          done
+
+      - name: traceability.py tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Shell scripts parse
+        run: |
+          bash -n skills/fast-mvp/scripts/preflight.sh
+          bash -n .github/assets/src/render.sh
+
+      - name: preflight.sh runs and exits 0 on a bare machine
+        run: bash skills/fast-mvp/scripts/preflight.sh
+
+      - name: Claude Code plugin validation
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate . --strict

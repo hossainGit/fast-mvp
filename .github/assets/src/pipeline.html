@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Source for .github/assets/pipeline.png. Render: bash .github/assets/src/render.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0C0D10;
+    --surface: #16171B;
+    --rule: #2A2C33;
+    --text: #EDEEF0;
+    --muted: #8A8F98;
+    --lime: #B9FF3F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 960px; background: transparent; }
+  .card {
+    width: 960px;
+    background: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    font-family: "Archivo", sans-serif;
+    color: var(--text);
+    padding: 40px 48px 44px;
+  }
+  .group {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0 0 10px 44px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 6px;
+  }
+  .group + .rows + .group { margin-top: 22px; }
+  .group h2 { font-size: 15px; font-weight: 600; font-stretch: 112%; }
+  .group p { font-size: 14px; color: var(--muted); }
+  .rows { position: relative; }
+  .row {
+    position: relative;
+    display: grid; grid-template-columns: 44px 196px 1fr 210px;
+    align-items: start; padding: 13px 0;
+  }
+  /* rail segment from this station's dot to the next one's; none after a group's last station */
+  .row:not(:last-child)::before {
+    content: ""; position: absolute; left: 14px; top: 26px; bottom: -26px;
+    width: 3px; background: var(--lime);
+  }
+  .row + .row { border-top: 1px solid #1C1D22; }
+  .dot {
+    position: relative; z-index: 1; margin: 7px 0 0 9px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--ink); border: 3px solid var(--lime);
+  }
+  .gate .dot { width: 15px; height: 15px; margin: 6px 0 0 8px; border-radius: 3px; background: var(--lime); border: 0; transform: rotate(45deg); }
+  .name { display: flex; align-items: baseline; gap: 12px; }
+  .name b { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 14px; color: var(--muted); width: 12px; }
+  .name span { font-size: 21px; font-weight: 650; letter-spacing: -0.01em; }
+  .desc { font-size: 16px; line-height: 1.4; color: #C9CCD2; padding: 3px 16px 0 0; }
+  .desc em { display: block; margin-top: 5px; font-style: normal; font-size: 14.5px; font-weight: 600; color: var(--lime); }
+  .files { font-family: "IBM Plex Mono", monospace; font-size: 14px; line-height: 1.55; color: var(--muted); padding-top: 3px; text-align: right; }
+  .trace {
+    margin-top: 28px; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px;
+    padding: 22px 24px 20px;
+  }
+  .trace h2 { font-size: 18px; font-weight: 650; }
+  .chain { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 14px; }
+  .chip { display: flex; flex-direction: column; gap: 6px; }
+  .chip code {
+    font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 500;
+    border: 1px solid var(--rule); background: var(--ink); border-radius: 8px; padding: 7px 12px; white-space: nowrap;
+  }
+  .chip small { font-size: 13px; color: var(--muted); padding-left: 2px; }
+  .arrow { color: var(--lime); font-size: 20px; padding-top: 5px; }
+  .trace p { font-size: 15px; color: var(--muted); line-height: 1.45; }
+  .trace p code { font-family: "IBM Plex Mono", monospace; font-size: 14px; color: var(--text); }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="group"><h2>Plan</h2><p>No accounts or installs needed. Sign up for them while it writes.</p></div>
+  <div class="rows">
+    <div class="row"><i class="dot"></i><div class="name"><b>0</b><span>Intake</span></div><div class="desc">Up to 6 questions with answers pre-filled, or "let AI decide"</div><div class="files">docs/DECISIONS.md</div></div>
+    <div class="row"><i class="dot"></i><div class="name"><b>1</b><span>Setup</span></div><div class="desc">Rules any agent can follow, safe permissions, resumable state</div><div class="files">AGENTS.md<br>.mvp/STATE.md</div></div>
+    <div class="row gate"><i class="dot"></i><div class="name"><b>2</b><span>Spec</span></div><div class="desc">One page and a ruthless "Not in v1" list<em>Gate 1: you approve the spec</em></div><div class="files">docs/SPEC.md</div></div>
+    <div class="row"><i class="dot"></i><div class="name"><b>3</b><span>Discovery</span></div><div class="desc">Desk research, personas labeled as hypotheses, Mermaid user and data flows</div><div class="files">docs/RESEARCH.md<br>docs/FLOWS.md</div></div>
+    <div class="row"><i class="dot"></i><div class="name"><b>4</b><span>Requirements</span></div><div class="desc">FR and NFR, each with Given/When/Then acceptance criteria</div><div class="files">docs/SRS.md</div></div>
+    <div class="row gate"><i class="dot"></i><div class="name"><b>5</b><span>Design</span></div><div class="desc">Tokens, screens derived from the flows, one real screen screenshotted<em>Gate 2: you approve the look</em></div><div class="files">DESIGN.md</div></div>
+  </div>
+  <div class="group"><h2>Build and ship</h2><p>Uses your GitHub, Vercel and Neon accounts.</p></div>
+  <div class="rows">
+    <div class="row"><i class="dot"></i><div class="name"><b>6</b><span>Build</span></div><div class="desc">Next.js + Neon in vertical slices, an e2e test for every requirement</div><div class="files">src/<br>e2e/</div></div>
+    <div class="row gate"><i class="dot"></i><div class="name"><b>7</b><span>Ship</span></div><div class="desc">Security review, private repo, Vercel deploy, scripted click-through of the live URL<em>Gate 3: you OK the production deploy</em></div><div class="files">docs/LAUNCH.md<br>your-app.vercel.app</div></div>
+  </div>
+  <div class="trace">
+    <h2>Every requirement is traced, end to end</h2>
+    <div class="chain">
+      <div class="chip"><code>UC-01</code><small>use case</small></div><span class="arrow">&rarr;</span>
+      <div class="chip"><code>FR-03</code><small>requirement</small></div><span class="arrow">&rarr;</span>
+      <div class="chip"><code>SCR-02</code><small>screen</small></div><span class="arrow">&rarr;</span>
+      <div class="chip"><code>test("FR-03 marks a habit done")</code><small>e2e test</small></div>
+    </div>
+    <p><code>traceability.py</code> fails the run if a requirement has no use case, no screen or no test.</p>
+  </div>
+</div>
+</body>
+</html>

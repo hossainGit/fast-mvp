@@ -1,0 +1,5 @@
+# Keep LF line endings so bash scripts run on every OS (CRLF breaks bash on Windows checkouts).
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.jpg binary

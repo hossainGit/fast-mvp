@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Source for .github/assets/banner.png. Render: bash .github/assets/src/render.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0C0D10;
+    --surface: #16171B;
+    --rule: #2A2C33;
+    --text: #EDEEF0;
+    --muted: #8A8F98;
+    --lime: #B9FF3F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 400px; background: transparent; }
+  .card {
+    position: relative;
+    width: 1280px; height: 400px;
+    background: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 28px;
+    overflow: hidden;
+    font-family: "Archivo", sans-serif;
+    color: var(--text);
+    padding: 44px 64px 0;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .mark { display: flex; align-items: center; gap: 14px; }
+  .mark svg { width: 40px; height: 40px; }
+  .mark span {
+    font-weight: 800; font-stretch: 125%; font-size: 24px; letter-spacing: -0.01em;
+  }
+  .for { font-size: 20px; color: var(--muted); font-weight: 450; }
+  h1 {
+    margin-top: 34px;
+    font-weight: 850; font-stretch: 125%;
+    font-size: 66px; line-height: 0.98; letter-spacing: -0.025em;
+  }
+  h1 .second { color: var(--muted); }
+  .track {
+    position: absolute; left: 64px; right: 64px; bottom: 52px;
+    display: flex; align-items: center;
+  }
+  .prompt {
+    font-family: "IBM Plex Mono", monospace; font-size: 19px; font-weight: 500;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+    padding: 13px 18px; white-space: nowrap; color: var(--text);
+  }
+  .prompt b { color: var(--lime); font-weight: 500; margin-right: 10px; }
+  .prompt i { font-style: normal; display: inline-block; width: 10px; height: 21px; background: var(--lime); vertical-align: -4px; margin-left: 3px; }
+  .line { position: relative; flex: 1; height: 3px; background: var(--lime); margin: 0 0; }
+  .stop {
+    position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--ink); border: 3px solid var(--lime); transform: translate(-50%, -50%);
+  }
+  .stop.gate { width: 15px; height: 15px; border-radius: 3px; transform: translate(-50%, -50%) rotate(45deg); background: var(--lime); }
+  .stop em {
+    position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+    font-style: normal; font-size: 13px; color: var(--muted); white-space: nowrap; font-weight: 500;
+  }
+  .stop.gate em { transform: translateX(-50%) rotate(-45deg); top: 18px; left: 18px; }
+  .url {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "IBM Plex Mono", monospace; font-size: 19px; font-weight: 500;
+    border: 1px solid var(--lime); border-radius: 999px; padding: 12px 20px; white-space: nowrap;
+  }
+  .files {
+    position: absolute; right: 64px; top: 108px;
+    font-family: "IBM Plex Mono", monospace; font-size: 18px; line-height: 1.5;
+    color: var(--muted); text-align: right; list-style: none;
+  }
+  .files li:last-child { color: var(--text); }
+  .url::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(185,255,63,.18); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div class="mark">
+        <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="96" y="96" width="832" height="832" rx="176" fill="#17181C" stroke="#2A2C33" stroke-width="10"/><polygon points="560,188 527,430 700,430 440,835 500,560 330,560" fill="#B9FF3F"/></svg>
+        <span>fast-mvp</span>
+      </div>
+      <div class="for">An agent skill for Claude Code, Codex and Cursor</div>
+    </div>
+    <ul class="files">
+      <li>docs/SPEC.md</li>
+      <li>docs/RESEARCH.md</li>
+      <li>docs/FLOWS.md</li>
+      <li>docs/SRS.md</li>
+      <li>DESIGN.md</li>
+      <li>src/ and e2e/ tests</li>
+    </ul>
+    <h1>Type one line.<br><span class="second">Get a live MVP.</span></h1>
+    <div class="track">
+      <div class="prompt"><b>&gt;</b>/fast-mvp a habit tracker for exam crammers<i></i></div>
+      <div class="line">
+        <span class="stop" style="left:6%"></span>
+        <span class="stop gate" style="left:22%"></span>
+        <span class="stop" style="left:36%"></span>
+        <span class="stop" style="left:50%"></span>
+        <span class="stop gate" style="left:64%"></span>
+        <span class="stop" style="left:78%"></span>
+        <span class="stop gate" style="left:93%"></span>
+      </div>
+      <div class="url">your-app.vercel.app</div>
+    </div>
+  </div>
+</body>
+</html>

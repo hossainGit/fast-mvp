@@ -1,0 +1,78 @@
+name: Bug report
+description: Something went wrong during a fast-mvp run
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please **never paste `.env` files, connection strings, tokens or keys** in an issue.
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - GitHub Copilot
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase where it went wrong
+      options:
+        - 0 Intake
+        - 1 Setup
+        - 2 Spec
+        - 3 Discovery
+        - 4 Requirements (SRS)
+        - 5 Design
+        - 6 Build
+        - 7 Ship
+        - Resuming from STATE.md
+        - Install or triggering
+        - preflight.sh or traceability.py
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Guided
+        - Autopilot
+        - Planning only
+        - Not sure
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your prompt
+      description: The idea or command you gave it.
+      placeholder: /fast-mvp a habit tracker for college students cramming for exams
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what you expected
+      description: If a reference was wrong or out of date (a CLI flag, an install command, a dashboard step), say which one.
+    validations:
+      required: true
+  - type: textarea
+    id: state
+    attributes:
+      label: Relevant part of .mvp/STATE.md or the error output
+      render: markdown
+  - type: input
+    id: version
+    attributes:
+      label: fast-mvp version
+      description: From .claude-plugin/plugin.json, or the date you installed it.
+      placeholder: 0.2.0
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: macOS 15 / Windows 11 + Git Bash / Ubuntu 24.04

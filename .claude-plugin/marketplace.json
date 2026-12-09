@@ -1,0 +1,14 @@
+{
+  "name": "fast-mvp",
+  "description": "fast-mvp: one-line idea to a deployed MVP",
+  "owner": {
+    "name": "Md Mochaddec Hossain"
+  },
+  "plugins": [
+    {
+      "name": "fast-mvp",
+      "source": "./",
+      "description": "One-line idea to a deployed MVP: spec, research, flows, SRS, DESIGN.md, Next.js + Neon build with tests, verified Vercel deploy."
+    }
+  ]
+}

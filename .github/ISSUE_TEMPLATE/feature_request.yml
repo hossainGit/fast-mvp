@@ -1,0 +1,25 @@
+name: Idea or improvement
+description: Suggest a change to the pipeline, templates or scripts
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem?
+      description: What happened in a run, or what's missing, that made you want this?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you change?
+      description: Which phase, template or script, and how.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      description: fast-mvp builds one core loop, done well. Payments, admin panels, notifications, i18n and native mobile are out of v1 by default.
+      options:
+        - label: This keeps MVPs small, or it's about the skill itself rather than what it builds.

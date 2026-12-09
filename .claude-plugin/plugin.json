@@ -1,0 +1,12 @@
+{
+  "name": "fast-mvp",
+  "version": "0.2.0",
+  "description": "One-line idea to a deployed MVP: spec, user research, flows, SRS, DESIGN.md, Next.js + Neon build with tests, and a verified Vercel deploy.",
+  "author": {
+    "name": "Md Mochaddec Hossain"
+  },
+  "homepage": "https://github.com/HossainGit/fast-mvp",
+  "repository": "https://github.com/HossainGit/fast-mvp",
+  "license": "MIT",
+  "keywords": ["mvp", "prototype", "nextjs", "neon", "vercel", "srs", "product", "startup"]
+}

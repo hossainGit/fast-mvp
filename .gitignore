@@ -1,0 +1,30 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Node (in case you try the skill inside this repo)
+node_modules/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+# Local Claude Code settings and tool caches
+.claude/settings.local.json
+.impeccable/
+
+# Projects generated while testing the skill locally (e.g. the eval ideas)
+/studystreak/
+/dailyspecial/
+
+# Private publishing checklist
+/GITHUB-SETUP.md

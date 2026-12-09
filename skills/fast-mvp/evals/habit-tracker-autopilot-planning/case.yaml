@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: habit-tracker-autopilot-planning
+expected_outcome: |
+  A ./studystreak project folder with agent instructions (AGENTS.md, CLAUDE.md, .claude/settings.json),
+  a progress file, a one-page spec with a cut list, desk research with personas labeled as hypotheses,
+  use cases with Mermaid user and data flows plus a verification pass, an SRS whose requirements cite
+  use cases and have Given/When/Then acceptance criteria, and a DESIGN.md whose screens map to requirements
+  and define empty/loading/error states. No packages installed and no app scaffolded.
